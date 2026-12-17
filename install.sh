@@ -171,6 +171,95 @@ install_ag() {
     echo -e "${GREEN}✓ ag installed${NC}"
 }
 
+# Install pandoc (Universal document converter) - use prebuilt binaries
+install_pandoc() {
+    echo -e "${BLUE}Installing Pandoc (Universal document converter)...${NC}"
+
+    if command -v pandoc &> /dev/null; then
+        echo -e "${GREEN}✓ pandoc already installed ($(pandoc --version 2>/dev/null | head -1 || echo 'ok'))${NC}"
+        return 0
+    fi
+
+    local tmp_dir=$(mktemp -d)
+    trap "rm -rf '$tmp_dir'" EXIT
+
+    case "$OS" in
+        macos)
+            echo -e "${BLUE}Downloading prebuilt pandoc for macOS...${NC}"
+            local arch=$(uname -m)
+            local pkg_name="pandoc-x86_64-macOS.pkg"
+            if [ "$arch" = "arm64" ]; then
+                pkg_name="pandoc-arm64-macOS.pkg"
+            fi
+            curl -sL "https://github.com/jgm/pandoc/releases/latest/download/$pkg_name" -o "$tmp_dir/pandoc.pkg"
+            sudo installer -pkg "$tmp_dir/pandoc.pkg" -target /
+            ;;
+        debian)
+            echo -e "${BLUE}Downloading prebuilt pandoc for Linux...${NC}"
+            local arch=$(uname -m)
+            local tar_name="pandoc-linux-amd64.tar.gz"
+            if [ "$arch" = "aarch64" ] || [ "$arch" = "arm64" ]; then
+                tar_name="pandoc-linux-arm64.tar.gz"
+            fi
+            curl -sL "https://github.com/jgm/pandoc/releases/latest/download/$tar_name" -o "$tmp_dir/pandoc.tar.gz"
+            tar xzf "$tmp_dir/pandoc.tar.gz" -C "$tmp_dir"
+            sudo mv "$tmp_dir"/pandoc-*/pandoc /usr/local/bin/
+            sudo mv "$tmp_dir"/pandoc-*/pandoc-citeproc /usr/local/bin/ 2>/dev/null || true
+            ;;
+        fedora)
+            echo -e "${BLUE}Downloading prebuilt pandoc for Linux...${NC}"
+            local arch=$(uname -m)
+            local tar_name="pandoc-linux-amd64.tar.gz"
+            if [ "$arch" = "aarch64" ] || [ "$arch" = "arm64" ]; then
+                tar_name="pandoc-linux-arm64.tar.gz"
+            fi
+            curl -sL "https://github.com/jgm/pandoc/releases/latest/download/$tar_name" -o "$tmp_dir/pandoc.tar.gz"
+            tar xzf "$tmp_dir/pandoc.tar.gz" -C "$tmp_dir"
+            sudo mv "$tmp_dir"/pandoc-*/pandoc /usr/local/bin/
+            sudo mv "$tmp_dir"/pandoc-*/pandoc-citeproc /usr/local/bin/ 2>/dev/null || true
+            ;;
+        arch)
+            sudo pacman -S --noconfirm pandoc
+            ;;
+        opensuse)
+            echo -e "${BLUE}Downloading prebuilt pandoc for Linux...${NC}"
+            local arch=$(uname -m)
+            local tar_name="pandoc-linux-amd64.tar.gz"
+            if [ "$arch" = "aarch64" ] || [ "$arch" = "arm64" ]; then
+                tar_name="pandoc-linux-arm64.tar.gz"
+            fi
+            curl -sL "https://github.com/jgm/pandoc/releases/latest/download/$tar_name" -o "$tmp_dir/pandoc.tar.gz"
+            tar xzf "$tmp_dir/pandoc.tar.gz" -C "$tmp_dir"
+            sudo mv "$tmp_dir"/pandoc-*/pandoc /usr/local/bin/
+            sudo mv "$tmp_dir"/pandoc-*/pandoc-citeproc /usr/local/bin/ 2>/dev/null || true
+            ;;
+        alpine)
+            echo -e "${BLUE}Downloading prebuilt pandoc for Linux...${NC}"
+            curl -sL "https://github.com/jgm/pandoc/releases/latest/download/pandoc-linux-amd64.tar.gz" -o "$tmp_dir/pandoc.tar.gz"
+            tar xzf "$tmp_dir/pandoc.tar.gz" -C "$tmp_dir"
+            sudo mv "$tmp_dir"/pandoc-*/pandoc /usr/local/bin/
+            ;;
+        windows)
+            if [ "$PKG_MANAGER" = "scoop" ]; then
+                scoop install pandoc
+            elif [ "$PKG_MANAGER" = "choco" ]; then
+                choco install pandoc -y
+            else
+                echo -e "${BLUE}Downloading prebuilt pandoc for Windows...${NC}"
+                curl -sL "https://github.com/jgm/pandoc/releases/latest/download/pandoc-windows-x86_64.zip" -o "$tmp_dir/pandoc.zip"
+                unzip -o "$tmp_dir/pandoc.zip" -d "$tmp_dir"
+                echo -e "${YELLOW}Please add $tmp_dir/pandoc-windows-x86_64 to your PATH${NC}"
+            fi
+            ;;
+    esac
+
+    if command -v pandoc &> /dev/null; then
+        echo -e "${GREEN}✓ pandoc installed ($(pandoc --version 2>/dev/null | head -1 || echo 'ok'))${NC}"
+    else
+        echo -e "${YELLOW}pandoc installed but may require PATH refresh. Try: hash -r or restart shell${NC}"
+    fi
+}
+
 # Install docx2md-cli (Word to Markdown converter)
 install_docx2md() {
     echo -e "${BLUE}Installing docx2md-cli (Word to Markdown converter)...${NC}"
@@ -371,6 +460,7 @@ usage() {
     echo "Commands:"
     echo "  install          Install all skills + dependencies (default)"
     echo "  install-ag       Install The Silver Searcher only"
+    echo "  install-pandoc   Install Pandoc only"
     echo "  install-docx2md  Install docx2md-cli only"
     echo "  list             List installed skills"
     echo "  help             Show this help message"
@@ -378,6 +468,7 @@ usage() {
     echo "Examples:"
     echo "  $0               # Install all skills + dependencies"
     echo "  $0 install-ag    # Install ag tool"
+    echo "  $0 install-pandoc   # Install pandoc tool"
     echo "  $0 install-docx2md  # Install docx2md-cli tool"
     echo "  $0 list          # List installed skills"
 }
@@ -390,11 +481,15 @@ main() {
     case "${1:-install}" in
         install)
             install_ag
+            install_pandoc
             install_docx2md
             install_all_skills
             ;;
         install-ag)
             install_ag
+            ;;
+        install-pandoc)
+            install_pandoc
             ;;
         install-docx2md)
             install_docx2md

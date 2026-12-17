@@ -29,6 +29,15 @@ The `ag-silversearcher` skill requires The Silver Searcher (ag):
 ./install.sh install-ag
 ```
 
+### Install pandoc (Optional)
+
+The `pandoc` skill requires [Pandoc](https://pandoc.org) (universal document converter):
+
+```bash
+# Install pandoc only
+./install.sh install-pandoc
+```
+
 ### Install docx2md-cli (Optional)
 
 The `docx2md` skill requires [docx2md-cli](https://github.com/gonzalopezgil/docx2md-cli) (Python >= 3.9):
@@ -44,6 +53,7 @@ The `docx2md` skill requires [docx2md-cli](https://github.com/gonzalopezgil/docx
 |---------|-------------|
 | `./install.sh` | Install all skills + dependencies |
 | `./install.sh install-ag` | Install ag only |
+| `./install.sh install-pandoc` | Install pandoc only |
 | `./install.sh install-docx2md` | Install docx2md-cli only |
 | `./install.sh list` | List installed skills |
 | `./install.sh help` | Show help |
@@ -66,6 +76,37 @@ ag -g "*.js"
 # Count matches
 ag -c "pattern"
 ```
+
+### pandoc
+
+Universal document converter. Convert between Markdown, Word, PDF, HTML, LaTeX, and 50+ formats.
+
+**Usage:** Convert documents between formats.
+
+```bash
+# Markdown → Word
+pandoc input.md -o output.docx
+
+# Word → Markdown
+pandoc input.docx -o output.md
+
+# Markdown → PDF
+pandoc input.md -o output.pdf
+
+# With custom Word template
+pandoc input.md -o output.docx --reference-doc=template.docx
+
+# With PDF options
+pandoc input.md -o output.pdf --pdf-engine=xelatex --toc
+```
+
+**Key features:**
+
+- 50+ input/output formats
+- Custom templates (Word, LaTeX)
+- Citations and bibliography
+- Table of contents
+- PDF with XeLaTeX/LuaLaTeX (CJK support)
 
 ### docx2md
 
@@ -106,6 +147,7 @@ for f in *.docx; do docx2md "$f" -q; done
 ## Requirements
 
 - [The Silver Searcher (ag)](https://github.com/ggreer/the_silver_searcher) - for ag-silversearcher skill
+- [Pandoc](https://pandoc.org) - for pandoc skill
 - [docx2md-cli](https://github.com/gonzalopezgil/docx2md-cli) (Python >= 3.9) - for docx2md skill
 
 Install on your platform:
@@ -117,6 +159,14 @@ Install on your platform:
 - **Fedora:** `sudo dnf install the_silver_searcher`
 - **Arch:** `sudo pacman -S the_silver_searcher`
 - **Windows:** `scoop install ag` or `choco install the-silver-searcher`
+
+**Pandoc:**
+
+- **macOS:** `brew install pandoc`
+- **Ubuntu/Debian:** `sudo apt install pandoc`
+- **Fedora:** `sudo dnf install pandoc`
+- **Arch:** `sudo pacman -S pandoc`
+- **Windows:** `scoop install pandoc` or `choco install pandoc`
 
 **docx2md-cli:**
 

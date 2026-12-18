@@ -25,6 +25,34 @@
 - 第 5 节 PoC 代码一律通过文件附件（`zdi-reproduce/`）上传，正文中写附件清单和执行说明，不内联完整 PoC 代码。
 - 写完后对照原文逐项自查一遍：六章节齐全、子项齐全、无自创章节，才允许定稿。
 
+## ZDI 受理标准（仅决定 ZDI 是否收购，不是 CVE 资格判据）
+
+以下为 ZDI 官方收购标准原文：
+
+> We are looking for the following criteria when determining to purchase submitted advisories:
+>
+> THE VULNERABILITY MUST EXIST IN THE LATEST AVAILABLE VERSION OF THE AFFECTED PRODUCT
+> THE VULNERABILITY MUST EXIST IN PRODUCTS WITH WIDESPREAD DEPLOYMENT
+> Preference will be given to:
+> REMOTE CODE EXECUTION
+> SOFTWARE AFFECTING ENTERPRISES
+> SERVER-SIDE
+> OS (DESKTOP OR MOBILE)
+> BROWSERS
+> SCADA/IIoT
+> SANDBOX ESCAPES
+> VM ESCAPES
+> SECURITY PRODUCTS
+> We do not commonly offer on bug reports involving: cross-site scripting (XSS), DLL planting, live websites, ActiveX, most consumer-only products, including gaming software (widely used security products and some IoT may be exceptions), beta-/pre-release software, and anything already publicly posted or otherwise known.
+>
+> If you have any questions or comments regarding our interest level in a particular advisory feel free to contact us directly or submit via our portal for review.
+
+使用规则：
+
+- 此标准只回答「ZDI 是否愿意收购」，比 CVE 通用标准更严格。不满足 ZDI 标准不代表不能申请 CVE；不得因 ZDI 偏好否定漏洞本身成立。
+- 向 ZDI 提交前逐项对照：最新版本仍受影响、部署广泛度、偏好类型命中、是否落在不受理清单（XSS、DLL planting、live websites、ActiveX、消费级产品、beta/pre-release、已公开）。已公开或仅 beta 版本受影响的，不走 ZDI，另选渠道。
+- 受理偏好不影响技术裁定：A/B/C 裁定只看缺陷与证据；ZDI 不收购的已确认漏洞照常记录并另选披露渠道（如 CVE 直接申请）。
+
 ## 正文骨架
 
 # 1. Vulnerability Title

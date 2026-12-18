@@ -1,29 +1,29 @@
-# ZDI New Case
+# ZDI 报告模板
 
-按提供的 New Case 字段顺序填写，不增加顶层章节。填写前核对实际表单；以下只描述字段和既有材料的归档位置，不生成复现材料或执行说明。
+正文严格按以下六个一级标题组织，标题逐字使用、带编号、不加括号说明，不新增、合并或改写任何章节。报告全文写在 `zdi-report.md`，正文之前没有其他顶层标题。填写前核对实际 New Case 表单。
 
-## 1. Vulnerability Title
+## 正文格式（六个一级标题）
+
+# 1. Vulnerability Title
 
 格式：`<Vendor> <Product> <Module> <Verified Vulnerability Class>`。标题只写已验证的影响，不把潜在结果写成既成事实。
 
-## 2. High-level overview of the vulnerability and the possible effect of using it
+# 2. High-level overview of the vulnerability and the possible effect of using it
 
-简述问题、受影响的安全边界以及已验证效果。若提及潜在后果，明确标为未证实。
+简述问题、受影响的安全边界以及已验证效果；已验证效果与潜在后果分开写，潜在后果明确标为 unverified。
 
-## 3. Exact product that was found to be vulnerable including complete version information
+# 3. Exact product that was found to be vulnerable including complete version information
 
-列出厂商、产品、组件、完整验证版本和必要的部署前提；区分已验证版本和推断可能受影响的版本。
+以条目列出厂商、产品与组件、验证版本（含精确提交 SHA 与核查日期）、部署/构建前提（如需特定构建开关或协议），并区分已验证版本与推断可能受影响的版本（后者注明未逐一验证）。
 
-## 4. Root Cause Analysis (recommended but not required)
+# 4. Root Cause Analysis (recommended but not required)
 
-若已有可靠分析，归档缺陷描述、从输入到缺陷条件的既有代码流证据、与根因相关的位置或参数，以及可选的修复建议。缺少证据时不要猜测。
+给出缺陷位置（文件:行号）、从输入到缺陷条件的代码流、与根因对应的实跑证据（如 ASAN 栈回溯并引用第 5 节日志），以及可选的修复建议。缺少证据时不要猜测。
 
-## 5. Proof-of-Concept
+# 5. Proof-of-Concept
 
-- 表单要求 PoC 代码通过**文件附件**上传，而不是贴在字段中；只引用已有且已经审阅的附件。
-- 表单将已有附件的补充说明放在本字段。区分附件、实跑日志与结论，不生成或补全利用步骤。
-- 完整 exploit 不是必需项。
+PoC 代码通过文件附件上传（`zdi-reproduce/` 目录），不贴在正文中。正文逐个列出附件文件并说明各自作用（如驱动脚本、原始实跑日志），日志须来自按第 3 节版本真实构建运行的进程；补充说明构建方式与攻击输入。完整 exploit 不是必需项，crash 级演示即可。
 
-## 6. Software Download Link
+# 6. Software Download Link
 
-填写供审核方核对的官方产品下载链接，确保链接对应第 3 节的产品及验证版本；若不能公开下载，如实说明。
+给出对应第 3 节产品及验证版本的官方下载链接（源码精确提交 + Releases 页）；不能公开下载时如实说明。
